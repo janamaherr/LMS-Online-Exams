@@ -1,0 +1,209 @@
+﻿@model examss.Models.Exam
+
+@{
+    ViewData["Title"] = "Edit Exam";
+}
+
+<style>
+    /* Professional White Theme - General Layout */
+    body {
+        background-color: #f8f9fa;
+        color: #212529;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .page-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #000035; /* Dark navy blue for the main title */
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+        width: 100%;
+    }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #000035;
+        }
+
+    /* Form Styles */
+    .edit-form-container {
+        width: 100%;
+        max-width: 450px; /* Reduced width for a more compact, centered look */
+    }
+
+    .form-group {
+        position: relative;
+        margin-bottom: 1.8rem;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #000035;
+        }
+
+    .form-input {
+        width: 100%; /* Now takes up the full width of its container */
+        padding: 0.8rem;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 1rem;
+        background-color: #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #000035;
+            box-shadow: 0 0 0 0.2rem rgba(0, 0, 53, 0.25);
+            background-color: #ffffff;
+        }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    /* Button Styles */
+    .button-group {
+        display: flex;
+        justify-content: center; /* Center the buttons */
+        gap: 1rem; /* Space between buttons */
+        margin-top: 2rem;
+    }
+
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background-color: #000035;
+        border: 1px solid #000035;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #1a1a68;
+            border-color: #1a1a68;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    .btn-secondary {
+        background-color: transparent;
+        border: 1px solid #000035;
+        color: #000035;
+    }
+
+        .btn-secondary:hover {
+            background-color: #000035;
+            border-color: #000035;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+    .btn i {
+        margin-right: 8px;
+    }
+
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+        width: 100%;
+        max-width: 450px;
+    }
+</style>
+
+<div class="container">
+    <h1 class="page-title">Edit Exam</h1>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <hr />
+    <div class="edit-form-container">
+        <form asp-action="EditExam">
+            <input type="hidden" asp-for="ExamId" />
+            <input type="hidden" asp-for="AdminId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-input" required />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="description" class="control-label"></label>
+                <textarea asp-for="description" class="form-input" rows="3"></textarea>
+                <span asp-validation-for="description" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="date" class="control-label"></label>
+                <input asp-for="date" type="date" class="form-input" required />
+                <span asp-validation-for="date" class="text-danger"></span>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <a asp-action="ViewExams" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

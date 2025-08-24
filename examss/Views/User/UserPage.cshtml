@@ -1,0 +1,228 @@
+﻿@model List<examss.Models.Exam>
+@{
+    ViewData["Title"] = "Available Exams";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h1>Available Exams</h1>
+            <p class="text-muted">Select an exam to begin testing</p>
+        </div>
+        <div class="col-md-6 text-md-right mt-3 mt-md-0">
+            <form method="get" asp-action="UserPage" class="mb-3">
+                <div class="input-group">
+                    <input type="text" name="examSearch" value="@ViewBag.ExamSearch"
+                           class="form-control" placeholder="Search exams..." />
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <a asp-action="UserPage" class="btn btn-outline-secondary">
+                            <i class="fas fa-sync-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                <input type="hidden" name="examPage" value="1" />
+            </form>
+        </div>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mt-3" role="alert">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Exam Name</th>
+                    <th>Description</th>
+                    <th>Date Published</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var exam in Model)
+                    {
+                        <tr>
+                            <td>@exam.Name</td>
+                            <td>@(exam.description ?? "No description available")</td>
+                            <td>@exam.date.ToString("MMMM dd, yyyy")</td>
+                            <td class="text-center">
+                                <a asp-controller="User" asp-action="TakeExam" asp-route-examId="@exam.ExamId" class="btn btn-success btn-sm">
+                                    <i class="fas fa-play-circle"></i> Take Exam
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">
+                            No exams found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Exam pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(ViewBag.ExamCurrentPage == 1 ? "disabled" : "")">
+                <form method="get" asp-action="UserPage" class="page-link-form">
+                    <input type="hidden" name="examPage" value="@(ViewBag.ExamCurrentPage - 1)" />
+                    <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                    <button type="submit" class="page-link" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span> Previous
+                    </button>
+                </form>
+            </li>
+
+            @for (int i = Math.Max(1, ViewBag.ExamCurrentPage - 2); i <= ViewBag.ExamCurrentPage + 2; i++)
+            {
+                <li class="page-item @(i == ViewBag.ExamCurrentPage ? "active" : "")">
+                    <form method="get" asp-action="UserPage" class="page-link-form">
+                        <input type="hidden" name="examPage" value="@i" />
+                        <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                        <button type="submit" class="page-link">@i</button>
+                    </form>
+                </li>
+            }
+
+            <li class="page-item @(!ViewBag.ExamHasMoreRecords ? "disabled" : "")">
+                <form method="get" asp-action="UserPage" class="page-link-form">
+                    <input type="hidden" name="examPage" value="@(ViewBag.ExamCurrentPage + 1)" />
+                    <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                    <button type="submit" class="page-link" aria-label="Next">
+                        Next <span aria-hidden="true">&raquo;</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</div>
+<style>
+    /* Professional White Theme - General Layout */
+    body {
+        background-color: #f8f9fa;
+        color: #212529;
+    }
+
+    .container {
+        max-width: 900px;
+    }
+
+    h1 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #000035;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    /* Table Styles */
+    .table-responsive {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border-radius: 0.25rem;
+        background-color: #ffffff;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f3f5; /* A subtle, light hover effect */
+    }
+
+    .thead-light {
+        background-color: #000035;
+        color: #ffffff;
+    }
+
+        .thead-light th {
+            border-color: #0d0d4e;
+        }
+
+    .table td, .table th {
+        border-top: 1px solid #e9ecef;
+    }
+
+    /* Form and Button Styles */
+    .form-control {
+        background-color: #ffffff;
+        border: 1px solid #ced4da;
+        color: #212529;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .form-control:focus {
+            border-color: #000035;
+            box-shadow: 0 0 0 0.2rem rgba(0, 0, 53, 0.25);
+        }
+
+    .btn-primary {
+        background-color: #000035;
+        border-color: #000035;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #1a1a68;
+            border-color: #1a1a68;
+        }
+
+    .btn-success {
+        background-color: #28a745; /* A professional green for "Take Exam" button */
+        border-color: #28a745;
+        font-weight: 600;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+    .btn-outline-secondary {
+        color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            color: #ffffff;
+            background-color: #6c757d;
+        }
+
+    /* Pagination Styles */
+    .pagination .page-item .page-link {
+        color: #000035;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+    }
+
+    .pagination .page-item.active .page-link {
+        z-index: 1;
+        color: #ffffff;
+        background-color: #000035;
+        border-color: #000035;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        pointer-events: none;
+        background-color: #e9ecef;
+        border-color: #dee2e6;
+    }
+</style>

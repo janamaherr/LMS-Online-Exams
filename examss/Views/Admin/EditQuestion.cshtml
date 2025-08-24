@@ -1,0 +1,246 @@
+﻿@model examss.Models.Questions
+
+@{
+    ViewData["Title"] = "Edit Question";
+    var questionType = ViewBag.QuestionType as string ?? "Single MCQ";
+    var isMcq = questionType == "Single MCQ";
+    var isTrueFalse = questionType == "True/False";
+    var isShortAnswer = questionType == "Short Answer";
+}
+
+<h1>Edit Question</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="EditQuestion" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="QuestionId" />
+            <input type="hidden" name="examId" value="@ViewBag.ExamId" />
+            <input type="hidden" id="questionType" name="questionType" value="@questionType" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="QuestionText" class="control-label"></label>
+                <textarea asp-for="QuestionText" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="QuestionText" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Question Image</label>
+                <input type="file" name="questionImage" class="form-control-file" accept="image/*" />
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mt-2">
+                        <img src="@Model.ImagePath" class="img-thumbnail" style="max-height: 100px;" />
+                        <small class="form-text text-muted">Current image</small>
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label asp-for="QuestionPoints" class="control-label"></label>
+                <input asp-for="QuestionPoints" class="form-control" />
+                <span asp-validation-for="QuestionPoints" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Question Type</label>
+                <input type="text" class="form-control" value="@questionType" readonly />
+                <small class="text-muted">Question type cannot be changed after creation.</small>
+            </div>
+
+            @if (isMcq || isTrueFalse)
+            {
+                <div id="options-section">
+                    <h4>Options</h4>
+                    <div id="options-container">
+                        @if (isTrueFalse)
+                        {
+                            <input type="hidden" name="options" value="True" />
+                            <input type="hidden" name="options" value="False" />
+                            
+                            <div class="option-group mb-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <input type="radio" name="correctOptionIndices" value="0" 
+                                                   @(Model.Options.Any(o => o.OptionText == "True" && o.CorrectAnswer) ? "checked" : "") />
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" value="True" readonly />
+                                </div>
+                            </div>
+                            <div class="option-group mb-2">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text">
+                                            <input type="radio" name="correctOptionIndices" value="1" 
+                                                   @(Model.Options.Any(o => o.OptionText == "False" && o.CorrectAnswer) ? "checked" : "") />
+                                        </div>
+                                    </div>
+                                    <input type="text" class="form-control" value="False" readonly />
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            @for (int i = 0; i < Model.Options.Count; i++)
+                            {
+                                <div class="option-group mb-2">
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text">
+                                                @if (questionType == "Single MCQ")
+                                                {
+                                                    <input type="radio" name="correctOptionIndices" value="@i"
+                                                           @(Model.Options.ElementAt(i).CorrectAnswer ? "checked" : "") />
+                                                }
+                                                else
+                                                {
+                                                    <input type="checkbox" name="correctOptionIndices" value="@i"
+                                                           @(Model.Options.ElementAt(i).CorrectAnswer ? "checked" : "") />
+                                                }
+                                            </div>
+                                        </div>
+                                        <input type="text" name="options" class="form-control"
+                                               value="@Model.Options.ElementAt(i).OptionText" required />
+                                        @if (i >= 2) // Keep at least 2 options
+                                        {
+                                            <div class="input-group-append">
+                                                <button type="button" class="btn btn-danger remove-option">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    @if (isMcq)
+                    {
+                        <button type="button" id="add-option" class="btn btn-sm btn-secondary mt-2">
+                            <i class="fas fa-plus"></i> Add Option
+                        </button>
+                    }
+                </div>
+            }
+
+            @if (isShortAnswer)
+            {
+                <div class="form-group">
+                    <label>Expected Answer</label>
+                    <input type="text" name="shortAnswer" class="form-control" 
+                           value="@(Model.Options.FirstOrDefault()?.OptionText)" />
+                    <small class="text-muted">
+                        @(isShortAnswer ? "Maximum 5 words expected" : "Expected answer for grading reference")
+                    </small>
+                </div>
+            }
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Save Changes" class="btn btn-primary" />
+                <a asp-action="ViewQuestions" asp-route-examId="@ViewBag.ExamId" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Add new option for MCQ
+            $('#add-option').click(function () {
+                var index = $('.option-group').length;
+                var inputType = '@questionType' === 'Single MCQ' ? 'radio' : 'checkbox';
+                var newOption = `
+                    <div class="option-group mb-2">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <div class="input-group-text">
+                                    <input type="${inputType}" name="correctOptionIndices" value="${index}" />
+                                </div>
+                            </div>
+                            <input type="text" name="options" class="form-control" required />
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-danger remove-option">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                $('#options-container').append(newOption);
+            });
+
+            // Remove option
+            $(document).on('click', '.remove-option', function () {
+                if ($('.option-group').length > 2) {
+                    $(this).closest('.option-group').remove();
+                    // Reindex correct answer inputs
+                    $('.option-group').each(function (index) {
+                        $(this).find('input[name="correctOptionIndices"]').val(index);
+                    });
+                } else {
+                    alert('At least two options are required!');
+                }
+            });
+
+            // Form validation
+            $('form').submit(function () {
+                var questionType = $('#questionType').val();
+                
+                if (questionType === "Single MCQ" || questionType === "True/False") {
+                    // Validate at least one option is marked as correct
+                    if ($('input[name="correctOptionIndices"]:checked').length === 0) {
+                        alert('Please select the correct answer(s)!');
+                        return false;
+                    }
+
+                    // For Single MCQ and True/False, ensure exactly one correct answer
+                    if ((questionType === "Single MCQ" || questionType === "True/False") && 
+                        $('input[name="correctOptionIndices"]:checked').length !== 1) {
+                        alert('Please select exactly one correct answer!');
+                        return false;
+                    }
+
+                    // Validate all options have text
+                    var valid = true;
+                    $('input[name="options"]').each(function () {
+                        if ($(this).val().trim() === '') {
+                            valid = false;
+                            $(this).addClass('is-invalid');
+                        } else {
+                            $(this).removeClass('is-invalid');
+                        }
+                    });
+
+                    if (!valid) {
+                        alert('All options must have text!');
+                        return false;
+                    }
+
+                    // Ensure at least 2 options
+                    if ($('input[name="options"]').length < 2) {
+                        alert('At least two options are required!');
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+        });
+    </script>
+}

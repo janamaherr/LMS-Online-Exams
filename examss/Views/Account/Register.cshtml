@@ -1,0 +1,190 @@
+﻿@using examss.ViewModels;
+@model RegisterViewModel;
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    <!-- Changed to use your main layout -->
+}
+
+<style>
+    /* Modern Registration Form Styles */
+    :root {
+        --primary-color: #2c3e50;
+        --secondary-color: #34495e;
+        --accent-color: #3498db;
+        --light-color: #ecf0f1;
+        --text-dark: #2c3e50;
+        --text-light: #ffffff;
+        --shadow-color: rgba(44, 62, 80, 0.1);
+    }
+
+    .registration-container {
+        background-color: #f9fafb;
+        min-height: calc(100vh - 150px);
+        display: flex;
+        align-items: center;
+        padding: 3rem 0;
+    }
+
+    .registration-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px var(--shadow-color);
+        padding: 3rem;
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .registration-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .registration-title {
+        font-weight: 700;
+        font-size: 2rem;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .registration-subtitle {
+        color: var(--secondary-color);
+        opacity: 0.8;
+        font-size: 1rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--secondary-color);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-control {
+        border: 1px solid #e0e6ed;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        height: calc(1.5em + 1.5rem);
+    }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+    .btn-register {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        width: 100%;
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+
+        .btn-register:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+    .text-danger {
+        color: #e74c3c !important;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--secondary-color);
+    }
+
+        .login-link a {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+            .login-link a:hover {
+                color: #2980b9;
+                text-decoration: underline;
+            }
+
+    .password-hint {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        margin-top: 0.25rem;
+    }
+</style>
+
+<div class="registration-container">
+    <div class="registration-card">
+        <div class="registration-header">
+            <h1 class="registration-title">Create Your Account</h1>
+            <p class="registration-subtitle">Join our learning community today</p>
+        </div>
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">Full Name</label>
+                <input asp-for="Name" class="form-control" placeholder="Enter your full name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" type="password" placeholder="Create a password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+                <small class="password-hint">Minimum 6 characters</small>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Confirm your password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-register">
+                <i class="fas fa-user-plus mr-2"></i> Register Now
+            </button>
+
+            <div class="login-link">
+                Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            // Add focus effects
+            $('.form-control').focus(function() {
+                $(this).parent().find('.form-label').css('color', 'var(--accent-color)');
+            }).blur(function() {
+                $(this).parent().find('.form-label').css('color', 'var(--secondary-color)');
+            });
+        });
+    </script>
+}

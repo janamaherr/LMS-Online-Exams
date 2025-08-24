@@ -1,0 +1,54 @@
+﻿@model List<QuestionAnswerViewModel>
+@{
+    ViewData["Title"] = "Exam Answers";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2>@ViewBag.ExamName</h2>
+    @if (!string.IsNullOrEmpty(ViewBag.ExamDescription))
+    {
+        <p class="text-muted">@ViewBag.ExamDescription</p>
+    }
+
+    <form asp-action="GradeAnswers" method="post">
+        <input type="hidden" name="userId" value="@ViewBag.UserId" />
+        <input type="hidden" name="examId" value="@ViewBag.ExamId" />
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5>Question @(i + 1)</h5>
+                    <p>@Model[i].QuestionText</p>
+                    <p>Points: @Model[i].QuestionPoints</p>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>User's Answer:</label>
+                        <p class="form-control-plaintext">@Model[i].UserAnswer</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model[i].CorrectAnswer))
+                    {
+                        <div class="form-group">
+                            <label>Correct Answer(s):</label>
+                            <p class="form-control-plaintext">@Model[i].CorrectAnswer</p>
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        <label>Score (0 - @Model[i].QuestionPoints):</label>
+                        <input type="hidden" name="answers[@i].AnswerId" value="@Model[i].AnswerId" />
+                        <input type="number" name="answers[@i].UserScore"
+                               value="@Model[i].UserScore" min="0" max="@Model[i].QuestionPoints"
+                               class="form-control" required />
+                    </div>
+                </div>
+            </div>
+        }
+
+        <button type="submit" class="btn btn-primary">Save Grades</button>
+        <a asp-action="UserExams" asp-route-userId="@ViewBag.UserId" class="btn btn-secondary">Back to Exams</a>
+    </form>
+</div>

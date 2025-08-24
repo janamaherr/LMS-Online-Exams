@@ -1,0 +1,408 @@
+﻿
+<style>
+    /* Professional White Theme - General Layout */
+    body {
+        background-color: #f8f9fa;
+        color: #212529;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .page-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #000035; /* Dark navy blue for the main title */
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        padding-bottom: 0.5rem;
+    }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #000035;
+        }
+
+    /* Form Styles */
+    .form-group {
+        position: relative;
+        margin-bottom: 1.8rem;
+    }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #000035;
+        }
+
+    .form-input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 1rem;
+        background-color: #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #000035;
+            box-shadow: 0 0 0 0.2rem rgba(0, 0, 53, 0.25);
+            background-color: #ffffff;
+        }
+
+    .form-text {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+    }
+
+    .input-highlight {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #000035;
+        transition: width 0.3s ease;
+    }
+
+    .form-input:focus ~ .input-highlight {
+        width: 100%;
+    }
+
+    /* Button Styles */
+    .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+        background-color: #000035;
+        border-color: #000035;
+        color: white;
+    }
+
+        .btn-primary:hover {
+            background-color: #1a1a68;
+            border-color: #1a1a68;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: white;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+        }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+        color: white;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+
+    /* Alert and Message Box Styles */
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+    }
+
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-bottom: 1.5rem;
+    }
+
+    #message-box {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #dc3545;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        display: none;
+        animation: fadein 0.5s, fadeout 0.5s 2.5s;
+    }
+
+    @@keyframes fadein {
+        from {
+            bottom: 0;
+            opacity: 0;
+        }
+
+        to {
+            bottom: 20px;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes fadeout {
+        from {
+            bottom: 20px;
+            opacity: 1;
+        }
+
+        to {
+            bottom: 0;
+            opacity: 0;
+        }
+    }
+</style>
+
+
+@{
+    ViewData["Title"] = "Add Question";
+}
+
+<div class="container">
+    <h1 class="page-title">Add Question to Exam</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+    }
+
+    <form asp-action="AddQuestions" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="examId" value="@ViewBag.ExamId" />
+
+        <div class="form-group">
+            <label>Question Text</label>
+            <textarea name="questionText" class="form-input" required rows="3"></textarea>
+            <div class="input-highlight"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Question Image (Optional)</label>
+            <input type="file" name="questionImage" class="form-input" accept="image/*" />
+            <small class="form-text">Upload an image to accompany the question (optional)</small>
+        </div>
+
+        <div class="form-group">
+            <label>Points</label>
+            <input type="number" name="questionPoints" class="form-input" min="1" required />
+            <div class="input-highlight"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Question Type</label>
+            <select class="form-input" id="questionType" name="questionType" required>
+                <option value="">-- Select Type --</option>
+                <option value="Single MCQ">MCQ (one correct answer)</option>
+                <option value="Multiple MCQ">MCQ (multiple correct answers)</option>
+                <option value="True/False">True/False</option>
+                <option value="Short Answer">Short Answer </option>
+            </select>
+            <div class="input-highlight"></div>
+        </div>
+
+        <div id="options-section" style="display: none;">
+            <h4>Options</h4>
+            <div id="mcq-options" style="display: none;">
+                <div id="options-container">
+                    @for (int i = 0; i < 2; i++)
+                    {
+                        <div class="form-group option-group">
+                            <label>Option @(i + 1)</label>
+                            <input type="text" name="options" class="form-input mcq-option" required />
+                            <div class="form-check mt-2">
+                                <input type="checkbox" name="correctOptionIndices" value="@i" class="form-check-input correct-answer" />
+                                <label class="form-check-label">Correct Answer</label>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <button type="button" id="add-option" class="btn btn-info btn-sm">Add Another Option</button>
+                <button type="button" id="remove-option" class="btn btn-danger btn-sm" disabled>Remove Last Option</button>
+            </div>
+
+            <div id="true-false-options" style="display: none;">
+                <div class="form-check">
+                    <input type="radio" name="correctOptionIndices" value="0" class="form-check-input" checked />
+                    <label class="form-check-label">True</label>
+                    <input type="hidden" name="options" value="True" />
+                </div>
+                <div class="form-check">
+                    <input type="radio" name="correctOptionIndices" value="1" class="form-check-input" />
+                    <label class="form-check-label">False</label>
+                    <input type="hidden" name="options" value="False" />
+                </div>
+            </div>
+        </div>
+
+        <div id="short-answer-section" style="display: none;">
+            <div class="form-group">
+                <label>Expected Answer (Optional)</label>
+                <input type="text" name="shortAnswer" class="form-input" maxlength="30" />
+                <small class="form-text">Maximum 5 words expected in answer</small>
+                <div class="input-highlight"></div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Add Question</button>
+        <a asp-action="ViewExams" class="btn btn-secondary mt-3">Cancel</a>
+    </form>
+</div>
+
+<!-- Message box element -->
+<div id="message-box"></div>
+
+@section Scripts {
+    <script>
+        let optionCount = 2; // Start with minimum 2 options
+
+        // Function to show a custom message box
+        function showMessageBox(message) {
+            const messageBox = document.getElementById("message-box");
+            messageBox.innerText = message;
+            messageBox.style.display = "block";
+            setTimeout(() => {
+                messageBox.style.display = "none";
+            }, 3000); // Hide after 3 seconds
+        }
+
+        function toggleQuestionSections() {
+            const type = document.getElementById("questionType").value;
+            const showOptions = (type === "Single MCQ" || type === "Multiple MCQ" || type === "True/False");
+            const showShortAnswer = (type === "Short Answer");
+
+            document.getElementById("options-section").style.display = showOptions ? "block" : "none";
+            document.getElementById("short-answer-section").style.display = showShortAnswer ? "block" : "none";
+
+            document.getElementById("mcq-options").style.display = (type === "Single MCQ" || type === "Multiple MCQ") ? "block" : "none";
+            document.getElementById("true-false-options").style.display = (type === "True/False") ? "block" : "none";
+
+            // Dynamically change checkbox to radio for Single MCQ
+            const mcqOptions = document.querySelectorAll('#options-container .option-group');
+            mcqOptions.forEach((optionGroup, index) => {
+                const input = optionGroup.querySelector('.correct-answer');
+                if (type === "Single MCQ") {
+                    input.type = 'radio';
+                } else {
+                    input.type = 'checkbox';
+                }
+                input.name = 'correctOptionIndices'; // Keep same name for grouping
+                input.value = index;
+            });
+
+            // Make MCQ options required only when MCQ is selected
+            document.querySelectorAll('.mcq-option').forEach(input => {
+                input.required = (type === "Single MCQ" || type === "Multiple MCQ");
+            });
+
+            // For True/False, ensure one is selected
+            if (type === "True/False") {
+                const radios = document.querySelectorAll('#true-false-options input[type="radio"]');
+                if (Array.from(radios).every(r => !r.checked)) {
+                    radios[0].checked = true;
+                }
+            }
+        }
+
+        function addOption() {
+            optionCount++;
+            const optionsContainer = document.getElementById("options-container");
+            const newOptionGroup = document.createElement("div");
+            newOptionGroup.className = "form-group option-group";
+            const inputType = document.getElementById("questionType").value === "Single MCQ" ? "radio" : "checkbox";
+            const newOptionLabel = `Option ${optionCount}`;
+            const newOptionValue = optionCount - 1;
+
+            newOptionGroup.innerHTML = `
+                        <label>${newOptionLabel}</label>
+                        <input type="text" name="options" class="form-input mcq-option" required />
+                        <div class="form-check mt-2">
+                            <input type="${inputType}" name="correctOptionIndices" value="${newOptionValue}" class="form-check-input correct-answer" />
+                            <label class="form-check-label">Correct Answer</label>
+                        </div>
+                    `;
+            optionsContainer.appendChild(newOptionGroup);
+            document.getElementById("remove-option").disabled = optionCount <= 2;
+        }
+
+        function removeOption() {
+            if (optionCount > 2) {
+                const optionsContainer = document.getElementById("options-container");
+                optionsContainer.removeChild(optionsContainer.lastElementChild);
+                optionCount--;
+                document.getElementById("remove-option").disabled = optionCount <= 2;
+            }
+        }
+
+        document.getElementById("questionType").addEventListener("change", toggleQuestionSections);
+        document.getElementById("add-option").addEventListener("click", addOption);
+        document.getElementById("remove-option").addEventListener("click", removeOption);
+
+        // Validate before form submission
+        document.querySelector("form").addEventListener("submit", function (e) {
+            const type = document.getElementById("questionType").value;
+
+            if (type === "Single MCQ" || type === "Multiple MCQ") {
+                const checkedAnswers = document.querySelectorAll('#mcq-options .correct-answer:checked');
+                if (checkedAnswers.length === 0) {
+                    e.preventDefault();
+                    showMessageBox(`Please select at least one correct answer for the ${type} question.`);
+                }
+
+                if (type === "Single MCQ" && checkedAnswers.length > 1) {
+                    e.preventDefault();
+                    showMessageBox("Single MCQ can only have one correct answer.");
+                }
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", toggleQuestionSections);
+    </script>
+}

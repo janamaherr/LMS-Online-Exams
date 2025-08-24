@@ -1,0 +1,222 @@
+﻿@model List<examss.Models.Questions>
+@{
+    var exam = ViewBag.Exam as examss.Models.Exam;
+    ViewData["Title"] = "Take Exam: " + exam.Name;
+}
+
+<div class="container mt-4">
+    <div class="card mb-4 exam-title-card">
+        <div class="card-header text-center">
+            <h2>@exam.Name</h2>
+            <p class="card-text">@(exam.description ?? "No description provided")</p>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-action="TakeExam" method="post" id="examForm" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="@exam.ExamId" />
+        @Html.AntiForgeryToken()
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var question = Model[i];
+            var questionNumber = i + 1;
+
+            <div class="card mb-4 question-card">
+                <div class="card-header">
+                    <h4>Question @questionNumber: @question.QuestionText</h4>
+                    <span class="badge badge-info">Points: @question.QuestionPoints</span>
+                    @if (!string.IsNullOrEmpty(question.QuestionType))
+                    {
+                        <span class="badge badge-light ml-2">@question.QuestionType</span>
+                    }
+                </div>
+                <div class="card-body">
+                    @if (question.QuestionType == "Short Answer")
+                    {
+                        <div class="form-group">
+                            <label for="answer_@question.QuestionId">Your Answer:</label>
+                            <textarea class="form-control"
+                                      name="userAnswers[@question.QuestionId]"
+                                      id="answer_@question.QuestionId"
+                                      required></textarea>
+                            @if (question.QuestionType == "Short Answer" && question.QuestionPoints > 10)
+                            {
+                                <small class="form-text text-muted">You may upload a PDF file for this answer</small>
+                                <input type="file" class="form-control-file mt-2"
+                                       name="longAnswerFiles[@question.QuestionId]"
+                                       accept=".pdf" />
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        foreach (var option in question.Options)
+                        {
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio"
+                                       name="userAnswers[@question.QuestionId]"
+                                       value="@option.OptionId"
+                                       id="option_@option.OptionId" required />
+                                <label class="form-check-label" for="option_@option.OptionId">
+                                    @option.OptionText
+                                </label>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitButton">
+                <i class="fas fa-paper-plane"></i> Submit Exam
+            </button>
+            <div class="mt-2">
+                <small class="text-muted">Once submitted, you cannot retake this exam.</small>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Form validation
+            $('#examForm').submit(function (e) {
+                let isValid = true;
+                $('.question-card').each(function () {
+                    const questionId = $(this).find('[type="radio"], textarea').first().attr('name').match(/\$(\d+)\$/)[1];
+                    const isAnswered = $(`[name="userAnswers[${questionId}]"]:checked`).length > 0 ||
+                        $(`textarea[name="userAnswers[${questionId}]"]`).val().trim() !== '';
+
+                    if (!isAnswered) {
+                        isValid = false;
+                        $(this).addClass('border border-danger');
+                    } else {
+                        $(this).removeClass('border border-danger');
+                    }
+                });
+
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Please answer all questions before submitting.');
+                    $('html, body').animate({
+                        scrollTop: $('.border-danger').first().offset().top - 100
+                    }, 500);
+                    return;
+                }
+
+                // Confirm submission
+                if (!confirm('Are you sure you want to submit this exam? You cannot retake it after submission.')) {
+                    e.preventDefault();
+                    return;
+                }
+
+                // Disable button to prevent double submission
+                $('#submitButton').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Submitting...');
+            });
+        });
+    </script>
+}<style>
+     /* Professional White Theme with Dark Navy Accents - Centered Layout */
+     body {
+         background-color: #f8f9fa;
+         color: #212529;
+     }
+
+     .container {
+         max-width: 900px; /* Set a max width for centering on large screens */
+     }
+
+     .card {
+         background-color: #ffffff;
+         border: 1px solid #e2e6ea;
+         color: #212529;
+         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+         transition: all 0.3s ease;
+     }
+
+     /* Styles for the main exam title card */
+     .exam-title-card .card-header {
+         background-color: #000035; /* A strong navy for the main title */
+         color: #ffffff;
+         border-bottom: none;
+         padding: 1.5rem; /* More padding to make it feel more substantial */
+     }
+
+         .exam-title-card .card-header h2 {
+             font-size: 2.25rem; /* Larger font size */
+             font-weight: 700; /* Bolder font weight */
+             margin-bottom: 0.5rem;
+         }
+
+     /* Styles for the individual question cards */
+     .question-card {
+         border-left: 5px solid #000035; /* A striking navy border on the left */
+         border-radius: 0.25rem; /* Add subtle rounding */
+     }
+
+         .question-card .card-header {
+             background-color: #f8f9fa; /* Lighter header for questions to differentiate */
+             color: #212529;
+             font-size: 1.25rem;
+             font-weight: 600;
+             padding-top: 1rem;
+             padding-bottom: 1rem;
+         }
+
+     .form-control {
+         background-color: #ffffff;
+         border: 1px solid #ced4da;
+         color: #212529;
+         transition: border-color 0.2s ease, box-shadow 0.2s ease;
+     }
+
+         .form-control:focus {
+             border-color: #000035;
+             box-shadow: 0 0 0 0.2rem rgba(0, 0, 53, 0.25);
+         }
+
+     .form-check-label {
+         color: #212529;
+     }
+
+     .form-check-input:checked {
+         background-color: #000035;
+         border-color: #000035;
+     }
+
+     .btn-primary {
+         background-color: #000035;
+         border-color: #000035;
+         font-weight: 600;
+         transition: background-color 0.3s ease;
+     }
+
+         .btn-primary:hover {
+             background-color: #1a1a68;
+             border-color: #1a1a68;
+         }
+
+     .text-muted {
+         color: #6c757d !important;
+     }
+
+     .badge-info, .badge-light {
+         background-color: #6c757d;
+         color: #ffffff;
+     }
+
+     .alert-danger {
+         color: #721c24;
+         background-color: #f8d7da;
+         border-color: #f5c6cb;
+     }
+</style>

@@ -1,0 +1,287 @@
+﻿@model List<examss.Models.Exam>
+
+@{
+    ViewData["Title"] = "View Exams";
+}
+
+<div class="container mt-4">
+    <h1 class="page-title">All Exams</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+
+    <form method="get" asp-action="ViewExams" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="examSearch" value="@ViewBag.ExamSearch" class="form-control" placeholder="Search by name or description..." />
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <a asp-action="ViewExams" class="btn btn-outline-secondary">
+                    <i class="fas fa-sync-alt"></i> Reset
+                </a>
+            </div>
+        </div>
+        <input type="hidden" name="examPage" value="1" />
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="thead-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Date Published</th>
+                    <th>Description</th>
+                    <th>Total Grade</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var exam in Model)
+                {
+                    <tr>
+                        <td>@exam.Name</td>
+                        <td>@exam.date.ToString("MMMM dd, yyyy")</td>
+                        <td>@(exam.description ?? "No description")</td>
+                        <td>@exam.exam_grade</td>
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <a asp-action="EditExam" asp-route-id="@exam.ExamId" class="btn btn-sm btn-info">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a asp-action="AddQuestions" asp-route-examId="@exam.ExamId" class="btn btn-sm btn-success">
+                                    <i class="fas fa-plus"></i> Add
+                                </a>
+                                <a asp-action="ViewQuestions" asp-route-examId="@exam.ExamId" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-eye"></i> View
+                                </a>
+                                <form asp-action="DeleteExam" asp-route-id="@exam.ExamId" method="post" class="d-inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this exam?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav aria-label="Exam pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(ViewBag.ExamCurrentPage == 1 ? "disabled" : "")">
+                <form method="get" asp-action="ViewExams" class="page-link-form">
+                    <input type="hidden" name="examPage" value="@(ViewBag.ExamCurrentPage - 1)" />
+                    <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                    <button type="submit" class="page-link" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span> Previous
+                    </button>
+                </form>
+            </li>
+
+            @for (int i = Math.Max(1, ViewBag.ExamCurrentPage - 2); i <= ViewBag.ExamCurrentPage + 2; i++)
+            {
+                <li class="page-item @(i == ViewBag.ExamCurrentPage ? "active" : "")">
+                    <form method="get" asp-action="ViewExams" class="page-link-form">
+                        <input type="hidden" name="examPage" value="@i" />
+                        <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                        <button type="submit" class="page-link">@i</button>
+                    </form>
+                </li>
+            }
+
+            <li class="page-item @(!ViewBag.ExamHasMoreRecords ? "disabled" : "")">
+                <form method="get" asp-action="ViewExams" class="page-link-form">
+                    <input type="hidden" name="examPage" value="@(ViewBag.ExamCurrentPage + 1)" />
+                    <input type="hidden" name="examSearch" value="@ViewBag.ExamSearch" />
+                    <button type="submit" class="page-link" aria-label="Next">
+                        Next <span aria-hidden="true">&raquo;</span>
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </nav>
+</div>
+<style>
+    /* Professional White Theme - General Layout */
+    body {
+        background-color: #f8f9fa;
+        color: #212529;
+    }
+
+    .container {
+        max-width: 900px;
+    }
+
+    h1.page-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: #000035; /* Dark navy blue for the main title */
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    /* Alerts */
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+
+    /* Table Styles */
+    .table-responsive {
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border-radius: 0.25rem;
+        background-color: #ffffff;
+        margin-bottom: 1.5rem;
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f1f3f5;
+    }
+
+    .thead-light {
+        background-color: #000035; /* Dark navy blue for the table header */
+        color: #ffffff;
+    }
+
+        .thead-light th {
+            border-color: #0d0d4e;
+        }
+
+    .table td, .table th {
+        border-top: 1px solid #e9ecef;
+    }
+
+    /* Button and Form Styles */
+    .input-group .form-control:focus {
+        border-color: #000035;
+        box-shadow: 0 0 0 0.2rem rgba(0, 0, 53, 0.25);
+    }
+
+    .btn-primary {
+        background-color: #000035;
+        border-color: #000035;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #1a1a68;
+            border-color: #1a1a68;
+        }
+
+    .btn-outline-secondary {
+        color: #6c757d;
+        border-color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            color: #ffffff;
+            background-color: #6c757d;
+        }
+
+    .btn-outline-primary {
+        border-color: #000035;
+        color: #000035;
+    }
+
+        .btn-outline-primary:hover {
+            background-color: #000035;
+            color: #ffffff;
+        }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        font-weight: 600;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+
+    .btn-info {
+        background-color: #17a2b8;
+        border-color: #17a2b8;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+            border-color: #117a8b;
+        }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+
+    .btn-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .btn-group .btn {
+        margin-right: 5px;
+    }
+
+    .btn-group form {
+        display: inline;
+    }
+
+    /* Pagination Styles */
+    .pagination .page-item .page-link {
+        color: #000035;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+    }
+
+    .pagination .page-item.active .page-link {
+        z-index: 1;
+        color: #ffffff;
+        background-color: #000035;
+        border-color: #000035;
+    }
+
+    .pagination .page-item.disabled .page-link {
+        color: #6c757d;
+        pointer-events: none;
+        background-color: #e9ecef;
+        border-color: #dee2e6;
+    }
+</style>
