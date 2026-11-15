@@ -17,101 +17,101 @@ build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = examss
 build_property.RootNamespace = examss
-build_property.ProjectDir = C:\Users\dell\source\repos\examss\examss\
+build_property.ProjectDir = C:\Users\dell\Documents\GitHub\LMS-Online-Exams\examss\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 8.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\dell\source\repos\examss\examss
+build_property.MSBuildProjectDirectory = C:\Users\dell\Documents\GitHub\LMS-Online-Exams\examss
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 8.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Account/Login.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Account/Register.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/AddQuestions.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/AddQuestions.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRkUXVlc3Rpb25zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/AdminPage.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/AdminPage.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQWRtaW5QYWdlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/createexam.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/createexam.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cY3JlYXRlZXhhbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/EditExam.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/EditExam.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdEV4YW0uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/EditQuestion.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/EditQuestion.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRWRpdFF1ZXN0aW9uLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/UserExams.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/UserExams.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlckV4YW1zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/ViewExamAnswers.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/ViewExamAnswers.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVmlld0V4YW1BbnN3ZXJzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/viewexams.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/viewexams.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cdmlld2V4YW1zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Admin/viewquestions.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Admin/viewquestions.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cdmlld3F1ZXN0aW9ucy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Home/Index.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Home/Privacy.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Shared/Error.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Shared/_AccountLayout.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Shared/_AccountLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BY2NvdW50TGF5b3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Shared/_LoginPartial.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Shared/_LoginPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Mb2dpblBhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/User/TakeExam.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/User/TakeExam.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxUYWtlRXhhbS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/User/UserPage.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/User/UserPage.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxVc2VyUGFnZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/_ViewImports.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/_ViewStart.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/dell/source/repos/examss/examss/Views/Shared/_Layout.cshtml]
+[C:/Users/dell/Documents/GitHub/LMS-Online-Exams/examss/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-2hv69iybbo

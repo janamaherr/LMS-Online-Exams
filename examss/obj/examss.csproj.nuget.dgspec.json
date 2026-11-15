@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\dell\\source\\repos\\examss\\examss\\examss.csproj": {}
+    "C:\\Users\\dell\\Documents\\GitHub\\LMS-Online-Exams\\examss\\examss.csproj": {}
   },
   "projects": {
-    "C:\\Users\\dell\\source\\repos\\examss\\examss\\examss.csproj": {
+    "C:\\Users\\dell\\Documents\\GitHub\\LMS-Online-Exams\\examss\\examss.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\dell\\source\\repos\\examss\\examss\\examss.csproj",
+        "projectUniqueName": "C:\\Users\\dell\\Documents\\GitHub\\LMS-Online-Exams\\examss\\examss.csproj",
         "projectName": "examss",
-        "projectPath": "C:\\Users\\dell\\source\\repos\\examss\\examss\\examss.csproj",
+        "projectPath": "C:\\Users\\dell\\Documents\\GitHub\\LMS-Online-Exams\\examss\\examss.csproj",
         "packagesPath": "C:\\Users\\dell\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\dell\\source\\repos\\examss\\examss\\obj\\",
+        "outputPath": "C:\\Users\\dell\\Documents\\GitHub\\LMS-Online-Exams\\examss\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
